@@ -1,7 +1,7 @@
 # [How to Test Processing of Apartment Rtu Files](https://github.com/dilipptt/PressNhold/wiki/_new)
 
 * Download Json files from Production Server.
-* Download from path  /reputation/media/meru/apartmentscom
+** Download from path  /reputation/media/meru/apartmentscom
 * Copy the Files to QA - Server. 
 * Copy to path /reputation/media/meru/apartmentscom
 * Go to path /reputation/apps/meru-server/config/ . we have apartments-rtu.conf file in this Directory.
