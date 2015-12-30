@@ -1,13 +1,6 @@
-# [How to Test Processing of Apartment Rtu Files](https://github.com/dilipptt/PressNhold/wiki/_new)
+# Steps to be followed to find out Load Time Out for Source that have occurred other than around Server Restarted Time.
+* Put Query (("Pushed job result of source" AND m.a.j.p.collectorStatus:load_timeout) OR "started meru server" )  search box in sherlock. (http://sherlock.reputation.com/)
+* Filter all the Logs that has occurred during the Server Time Starts. Ex: Use Query -@timestamp:[2015-12-23 TO 2015-12-24] AND -@timestamp:[2015-12-29T17:07:00+0530 TO 2015-12-29T17:10:00+0530] AND (("Pushed job result of source" AND m.a.j.p.collectorStatus:load_timeout) OR "started meru server" )
+* Filter the other source url and keep the source that you want to monitor. Ex: I want to monitor only for Facebook. Use Query : -@timestamp:[2015-12-23 TO 2015-12-24] AND -@timestamp:[2015-12-29T17:07:00+0530 TO 2015-12-29T17:10:00+0530] AND (("Pushed job result of source" AND m.a.j.p.collectorStatus:load_timeout) OR "started meru server" ) AND -("http://homestars.com/companies/192845-1-800-got-junk?service_area=1816315" OR "https://www.facebook.com/AdventureAquarium"  OR "https://www.facebook.com/FreddysUSA" OR "https://plus.google.com/+Cablevolkswagen/about" OR "https://plus.google.com/109197334037010077004/about" OR "https://plus.google.com/+lethbridgetoyota/about" OR "https://plus.google.com/+Redsbesthyundai/about" OR "https://plus.google.com/112334820490957595295/about" )
 
-* Download Json files from Production Server from path `/reputation/media/meru/apartmentscom`.
-
-* Copy those Json Files to QA Server to path `/reputation/media/meru/apartmentscom`. 
-
-* Open **apartments-rtu.conf** file using **vi** command which is located in path `/reputation/apps/meru-server/config/`
-
-* Change scheduledTime in **apartments-rtu.conf** file to 5-10 minutes ahead of current PST time and save it. Use command **date** in terminal to get PST time. 
-
-* Restart meru server. Use command sudo **restart meru-server** in the Terminal.
-
-* Check QA Sherlock’s Log to verify if all the Files has been process successfully. Sherlock Link : http://goo.gl/6Wa0Ar
+`Example Sherlock  link to find the LOAD_TIMEOUT for facebook is : http://goo.gl/xpGNFR`
