@@ -6,7 +6,7 @@
 
 * Open **apartments-rtu.conf** file using **vi** command which is located in path `/reputation/apps/meru-server/config/`
 
-* Change scheduledTime in apartments-rtu.conf file to 5-10 minutes ahead of PST and save it. Use command **date** in terminal to get PST time. 
+* Change scheduledTime in **apartments-rtu.conf** file to 5-10 minutes ahead of current PST time and save it. Use command **date** in terminal to get PST time. 
 
 * Restart meru server. Use command sudo **restart meru-server** in the Terminal.
 
